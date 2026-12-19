@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -244,7 +245,7 @@ fun HeatScreen(heat: HeatState, torch: Torch) {
 
     val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
         0.2f, 0.55f,
-        infiniteRepeatable(tween(1300, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        infiniteRepeatable<Float>(tween(1300, easing = FastOutSlowInEasing), RepeatMode.Reverse),
         label = "pulseAlpha"
     )
     val animProgress by animateFloatAsState(heat.progress, tween(900), label = "progress")
